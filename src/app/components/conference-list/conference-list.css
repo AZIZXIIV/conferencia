@@ -1,0 +1,133 @@
+#conference-list {
+  scroll-margin-top: 20px;
+}
+
+.conference-section {
+  background: white;
+  border-left: 5px solid #26a269;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  color: #173b67;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+.icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f7ef;
+  font-size: 28px;
+}
+
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.search-input:focus {
+  border-color: #2f6fb4;
+  box-shadow: 0 0 0 3px rgba(47, 111, 180, 0.12);
+}
+
+.conference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.conference-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.conference-card:hover,
+.conference-card.selected {
+  transform: translateY(-2px);
+  border-color: #2f6fb4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.conference-card h3 {
+  margin: 0 0 16px;
+  color: #173b67;
+  min-height: 48px;
+}
+
+.conference-card p {
+  margin: 9px 0;
+}
+
+.conference-card button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.conference-card button.available {
+  background: #16a34a;
+}
+
+.conference-card button.almost-full {
+  background: #f59e0b;
+}
+
+.conference-card button.full {
+  background: #dc2626;
+  cursor: not-allowed;
+}
+
+.conference-card button:disabled {
+  opacity: 0.9;
+}
+
+.empty-message {
+  padding: 20px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+@media (max-width: 850px) {
+  .conference-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.conference-section app-conference-details {
+  display: block;
+  margin-top: 24px;
+}

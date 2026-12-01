@@ -1,0 +1,29 @@
+<section class="details-card" id="conference">
+  <div class="details-icon">🎤</div>
+
+  <div class="details-content">
+    <h2>Détail de la conférence</h2>
+
+    @if (conference) {
+      <p class="selected-label">Conférence sélectionnée depuis la liste</p>
+
+      <p><strong>Titre :</strong> {{ conference.title | uppercase }}</p>
+      <p><strong>Description :</strong> {{ conference.description }}</p>
+      <p><strong>Lieu :</strong> {{ conference.place }}</p>
+      <p><strong>Date :</strong> {{ conference.date | date:'yyyy-MM-dd' }}</p>
+      <p><strong>Places disponibles :</strong> {{ conference.maxParticipants - conference.nbParticipants }}</p>
+
+      <button
+        type="button"
+        (click)="register()"
+        [disabled]="conference.maxParticipants === conference.nbParticipants"
+      >
+        S'inscrire
+      </button>
+    } @else {
+      <p class="empty-details">
+        Sélectionnez une conférence dans la liste pour afficher ses informations.
+      </p>
+    }
+  </div>
+</section>
